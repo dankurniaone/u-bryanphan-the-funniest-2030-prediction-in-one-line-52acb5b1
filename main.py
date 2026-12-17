@@ -1,16 +1,17 @@
 import os
 
-
 LINE = (
-    "In 2030, our front door will scan Biscuit the dog in at 6:42 p.m., "
-    "then ask me for the password while I stand in a hat, "
-    "arms full of groceries."
+    "By 2030 your fridge will order oat milk at 6 a.m., "
+    "log your 2 a.m. cheese, and cc your doctor before the door closes."
 )
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert 1 <= len(LINE) <= 160, len(LINE)
+    assert "\n" not in LINE and "  " not in LINE
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
